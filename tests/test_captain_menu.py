@@ -10,10 +10,16 @@ import pytest
 
 import match_simulator as m
 from captain import AUTO, LiveCaptain
-from teams import get_teams
+from frozen_squads import get_teams, use_frozen_squads
 
 TEAM = "MI"
 DOWN, ENTER = "\x1b[B", "\r"
+
+
+@pytest.fixture(autouse=True)
+def frozen_mi_csk(monkeypatch):
+    """These tests name specific MI/CSK players, so they use squads frozen in frozen_squads.py."""
+    use_frozen_squads(monkeypatch)
 
 
 class FakeMenu:
