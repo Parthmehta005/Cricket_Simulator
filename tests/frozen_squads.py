@@ -12,8 +12,22 @@ _real_get_teams = teams.get_teams
 _real_get_bowling_order = teams.get_bowling_order
 
 BOWLING_ORDERS = {
-    "MI": "CACBCACDFDEBDFDEABAB",
-    "CSK": "BDCBDCAEAFDAEAEDBCBC",
+    "MI": {
+        "J Bumrah":    [2, 6, 17, 19],
+        "T Boult":     [4, 12, 18, 20],
+        "D Chahar":    [1, 3, 5, 7],
+        "A Ghazanfar": [8, 10, 13, 15],
+        "S Thakur":    [11, 16],
+        "P Hardik":    [9, 14],
+    },
+    "CSK": {
+        "A Noor":    [7, 9, 12, 14],
+        "N Ellis":   [1, 4, 17, 19],
+        "A Khaleel": [3, 6, 18, 20],
+        "M Henry":   [2, 5, 11, 16],
+        "P Veer":    [8, 13, 15],
+        "S Dube":    [10],
+    },
 }
 
 
@@ -25,25 +39,25 @@ def _squads():
             Player("V Tilak", 8.5, 0.9, "bat", "spin"),
             Player("Y Suryakumar", 8.8, 1.2, "bat", "spin"),
             Player("W Jacks", 7.5, 2.8, "ar", "spin"),
-            Player("P Hardik", 8.3, 7.4, "ar", "pace"), # F
-            Player("A Ghazanfar", 3.6, 7.6, "bowl", "spin"), # D
-            Player("S Thakur", 3.2, 7.5, "bowl", "pace"), # E
-            Player("D Chahar", 2.3, 7.8, "bowl", "pace"), # C
-            Player("T Boult", 1.1, 8.5, "bowl", "pace"), # B
-            Player("J Bumrah", 1.0, 9.5, "bowl", "pace"), # A
+            Player("P Hardik", 8.3, 7.4, "ar", "pace"),
+            Player("A Ghazanfar", 3.6, 7.6, "bowl", "spin"),
+            Player("S Thakur", 3.2, 7.5, "bowl", "pace"),
+            Player("D Chahar", 2.3, 7.8, "bowl", "pace"),
+            Player("T Boult", 1.1, 8.5, "bowl", "pace"),
+            Player("J Bumrah", 1.0, 9.5, "bowl", "pace"),
         ],
         "CSK": [
             Player("A Mhatre", 7.6, 0.7, "bat", "spin"),
             Player("S Samson", 8.7, 1.0, "bat", "spin"),
             Player("R Gaikwad", 8.5, 0.9, "bat", "spin"),
             Player("D Brevis", 8.4, 2.1, "bat", "spin"),
-            Player("S Dube", 8.1, 5.2, "ar", "pace"), # F
-            Player("P Veer", 5.8, 5.5, "ar", "spin"), # E
+            Player("S Dube", 8.1, 5.2, "ar", "pace"),
+            Player("P Veer", 5.8, 5.5, "ar", "spin"),
             Player("M Dhoni", 7.4, 0.9, "bat", "pace"),
-            Player("N Ellis", 2.4, 7.8, "bowl", "pace"), # B
-            Player("M Henry", 1.6, 7.5, "bowl", "pace"), # D
-            Player("A Noor", 1.4, 8.9, "bowl", "spin"), # A
-            Player("A Khaleel", 1.0, 7.6, "bowl", "pace"), # C
+            Player("N Ellis", 2.4, 7.8, "bowl", "pace"),
+            Player("M Henry", 1.6, 7.5, "bowl", "pace"),
+            Player("A Noor", 1.4, 8.9, "bowl", "spin"),
+            Player("A Khaleel", 1.0, 7.6, "bowl", "pace"),
         ],
     }
 
