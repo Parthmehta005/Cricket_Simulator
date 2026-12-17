@@ -4,143 +4,174 @@ from models import Player
 def get_teams():
     return {
         "MI": [
-            Player("D Kock", 7.5, 0.5, "bat", "spin"),
-            Player("S Rohit", 8.4, 0.8, "bat", "spin"),
-            Player("V Tilak", 8.5, 0.9, "bat", "spin"),
-            Player("Y Suryakumar", 8.8, 1.2, "bat", "spin"),
-            Player("W Jacks", 7.5, 2.8, "ar", "spin"),
-            Player("P Hardik", 8.3, 7.4, "ar", "pace"), # F
-            Player("A Ghazanfar", 3.6, 7.6, "bowl", "spin"), # D
-            Player("S Thakur", 3.2, 7.5, "bowl", "pace"), # E
-            Player("D Chahar", 2.3, 7.8, "bowl", "pace"), # C
-            Player("T Boult", 1.1, 8.5, "bowl", "pace"), # B
-            Player("J Bumrah", 1.0, 9.5, "bowl", "pace"), # A
+            Player("R Sharma", 8.4, 0.8, "bat", "spin"),
+            Player("R Rickelton", 8.6, 0.5, "bat", "spin"), # overseas
+            Player("S Yadav", 8.5, 1.2, "bat", "spin"),
+            Player("T Varma", 8.4, 1.0, "bat", "spin"),
+            Player("N Dhir", 7.6, 1.5, "bat", "spin"),
+            Player("W Jacks", 7.6, 5.5, "ar", "spin"), # F, overseas
+            Player("M Santner", 5.5, 8.0, "ar", "spin"), # D, overseas
+            Player("S Thakur", 3.5, 7.2, "bowl", "pace"), # E
+            Player("A Singh", 1.0, 8.8, "bowl", "pace"), # B
+            Player("J Bumrah", 1.0, 9.3, "bowl", "pace"), # A
+            Player("M Pathirana", 1.0, 8.4, "bowl", "pace"), # C, overseas
+            # Player("Q de Kock", 7.8, 0.5, "bat", "spin"), # overseas
+            # Player("S Rutherford", 7.6, 2.5, "bat", "pace"), # overseas
+            # Player("C Bosch", 5.8, 7.4, "ar", "pace"), # overseas
+            # Player("A Kumar", 1.0, 7.0, "bowl", "pace"),
         ],
-
         "CSK": [
-            Player("A Mhatre", 7.6, 0.7, "bat", "spin"),
-            Player("S Samson", 8.7, 1.0, "bat", "spin"),
-            Player("R Gaikwad", 8.5, 0.9, "bat", "spin"),
-            Player("D Brevis", 8.4, 2.1, "bat", "spin"),
-            Player("S Dube", 8.1, 5.2, "ar", "pace"), # F
-            Player("P Veer", 5.8, 5.5, "ar", "spin"), # E
-            Player("M Dhoni", 7.4, 0.9, "bat", "pace"),
-            Player("N Ellis", 2.4, 7.8, "bowl", "pace"), # B
-            Player("M Henry", 1.6, 7.5, "bowl", "pace"), # D
-            Player("A Noor", 1.4, 8.9, "bowl", "spin"), # A
-            Player("A Khaleel", 1.0, 7.6, "bowl", "pace"), # C
+            Player("S Samson", 8.8, 1.0, "bat", "spin"),
+            Player("R Gaikwad", 8.0, 0.9, "bat", "spin"),
+            Player("A Mhatre", 7.9, 0.7, "bat", "spin"),
+            Player("K Sharma", 7.4, 0.8, "bat", "spin"),
+            Player("S Dube", 8.1, 5.0, "ar", "pace"), # F
+            Player("D Brevis", 7.9, 2.0, "bat", "spin"), # overseas
+            Player("J Overton", 6.8, 7.6, "ar", "pace"), # D, overseas
+            Player("A Hosein", 3.5, 8.0, "bowl", "spin"), # B, overseas
+            Player("A Kamboj", 4.0, 7.6, "bowl", "pace"), # C
+            Player("N Ahmad", 1.4, 8.7, "bowl", "spin"), # A, overseas
+            Player("A Khan", 1.5, 7.3, "bowl", "pace"), # E
+            # Player("S Khan", 7.3, 0.5, "bat", "spin"),
+            # Player("R Nitish", 7.3, 3.0, "bat", "spin"),
+            # Player("R Chahar", 1.5, 7.3, "bowl", "spin"),
+            # Player("M Choudhary", 1.0, 7.1, "bowl", "pace"),
         ],
-
         "SRH": [
-            Player("S Abhishek", 9.3, 3.2, "bat", "spin"),
-            Player("T Head", 8.5, 3.1, "bat", "spin"),
-            Player("I Kishan", 8.6, 1.0, "bat", "spin"),
-            Player("H Klaasen", 8.9, 1.0, "bat", "spin"),
-            Player("N Reddy", 7.7, 5.2, "ar", "pace"), # F
-            Player("L Livingstone", 6.9, 1.0, "bat", "spin"),
-            Player("D Harsh", 5.2, 5.9, "ar", "spin"), # E
-            Player("P Cummins", 3.0, 8.4, "bowl", "pace"), # A
-            Player("P Harshal", 2.5, 7.7, "bowl", "pace"), # B
-            Player("Z Ansari", 1.6, 7.3, "bowl", "spin"), # D
-            Player("J Unadkat", 1.3, 7.4, "bowl", "pace"), # C
+            Player("S Abhishek", 9.4, 3.0, "bat", "spin"),
+            Player("S Hope", 8.4, 0.5, "bat", "spin"), # overseas
+            Player("I Kishan", 8.9, 0.5, "bat", "spin"),
+            Player("H Klaasen", 9.0, 0.5, "bat", "spin"), # overseas
+            Player("N Reddy", 7.7, 5.6, "ar", "pace"), # F
+            Player("A Verma", 7.1, 0.8, "bat", "spin"),
+            Player("H Dubey", 4.5, 6.6, "ar", "spin"), # E
+            Player("P Cummins", 3.3, 8.3, "bowl", "pace"), # A, overseas
+            Player("N Ellis", 2.2, 7.7, "bowl", "pace"), # B, overseas
+            Player("K Ahmed", 1.0, 7.5, "bowl", "pace"), # C
+            Player("B Yeswanth", 1.0, 7.1, "bowl", "spin"), # D
+            # Player("R Ravindra", 7.6, 4.5, "ar", "spin"), # overseas
+            # Player("E Malinga", 1.0, 7.5, "bowl", "pace"), # overseas
+            # Player("A Porel", 7.3, 0.5, "bat", "spin"),
+            # Player("T Natarajan", 1.0, 7.3, "bowl", "pace"),
         ],
-
         "RCB": [
-            Player("P Salt", 8.9, 0.9, "bat", "spin"),
-            Player("V Kohli", 9.4, 2.1, "bat", "pace"),
-            Player("V Iyer", 7.5, 1.0, "bat", "pace"),
-            Player("R Patidar", 8.3, 1.0, "bat", "spin"),
-            Player("S Jitesh", 7.7, 1.0, "bat", "spin"),
-            Player("T David", 7.8, 3.9, "bat", "spin"),
-            Player("P Krunal", 5.1, 8.2, "ar", "spin"), # C
-            Player("K Bhuvneshwar", 3.2, 9.0, "bowl", "pace"), # B
-            Player("J Hazlewood", 1.6, 9.0, "bowl", "pace"), # A
-            Player("S Suyash", 1.2, 7.4, "bowl", "spin"), # D
-            Player("Y Dayal", 1.0, 7.2, "bowl", "pace"), # E
+            Player("V Kohli", 9.4, 2.0, "bat", "pace"),
+            Player("P Salt", 8.8, 0.9, "bat", "spin"), # overseas
+            Player("D Padikkal", 7.9, 0.8, "bat", "spin"),
+            Player("R Patidar", 8.7, 1.0, "bat", "spin"),
+            Player("V Iyer", 7.8, 1.5, "bat", "pace"),
+            Player("T David", 8.1, 1.0, "bat", "spin"), # overseas
+            Player("K Pandya", 5.8, 8.1, "ar", "spin"), # C
+            Player("R Shepherd", 6.6, 6.6, "ar", "pace"), # E, overseas
+            Player("B Kumar", 3.0, 9.2, "bowl", "pace"), # A
+            Player("R Dar", 1.5, 7.6, "bowl", "pace"), # D
+            Player("J Hazlewood", 1.5, 8.9, "bowl", "pace"), # B, overseas
+            # Player("J Duffy", 1.5, 7.6, "bowl", "pace"), # overseas
+            # Player("S Suyash", 1.0, 7.3, "bowl", "spin"),
+            # Player("J Sharma", 7.2, 0.5, "bat", "spin"),
+            # Player("N Thushara", 1.0, 7.5, "bowl", "pace"), # overseas
         ],
-
         "RR": [
-            Player("Y Jaiswal", 9.0, 1.0, "bat", "spin"),
-            Player("V Sooryavanshi", 9.2, 1.0, "bat", "spin"),
-            Player("S Hetmeyer", 7.5, 1.0, "bat", "spin"),
-            Player("R Parag", 7.8, 3.8, "bat", "spin"),
-            Player("D Jurel", 7.6, 1.0, "bat", "spin"),
-            Player("R Jadeja", 7.0, 7.7, "ar", "spin"), # C
-            Player("D Ferreira", 6.8, 5.1, "ar", "spin"), # F
-            Player("S Curran", 4.6, 7.3, "ar", "pace"), # E
-            Player("J Archer", 2.2, 9.2, "bowl", "pace"), # A
-            Player("S Sandeep", 1.0, 7.8, "bowl", "pace"), # B
-            Player("T Deshpande", 1.0, 7.6, "bowl", "pace"), # D
+            Player("Y Jaiswal", 8.8, 1.0, "bat", "spin"),
+            Player("V Sooryavanshi", 9.4, 1.0, "bat", "spin"),
+            Player("D Jurel", 8.0, 0.5, "bat", "spin"),
+            Player("R Parag", 7.8, 4.0, "bat", "spin"),
+            Player("D Ferreira", 7.6, 3.0, "bat", "spin"), # overseas
+            Player("R Jadeja", 7.2, 7.8, "ar", "spin"), # D
+            Player("J Coles", 6.8, 6.5, "ar", "spin"), # F, overseas
+            Player("J Archer", 2.2, 9.0, "bowl", "pace"), # A, overseas
+            Player("R Bishnoi", 1.0, 7.7, "bowl", "spin"), # E
+            Player("M Shami", 1.5, 7.8, "bowl", "pace"), # C
+            Player("R Nahid", 1.0, 7.9, "bowl", "pace"), # B, overseas
+            # Player("N Burger", 1.5, 7.5, "bowl", "pace"), # overseas
+            # Player("S Sandeep", 1.0, 7.4, "bowl", "pace"),
+            # Player("S Dubey", 7.0, 0.5, "bat", "spin"),
+            # Player("Y Punja", 1.0, 7.0, "bowl", "spin"),
         ],
-
         "PBKS": [
-            Player("S Prabhsimran", 8.0, 1.0, "bat", "spin"),
-            Player("P Arya", 8.0, 0.9, "bat", "spin"),
-            Player("S Iyer", 9.3, 2.0, "bat", "spin"),
-            Player("N Wadhera", 7.7, 2.0, "bat", "spin"),
-            Player("C Connolly", 7.6, 5.0, "ar", "spin"), # F
-            Player("S Shashank", 7.8, 1.0, "bat", "spin"),
-            Player("M Stoinis", 6.1, 5.6, "ar", "pace"), # E
-            Player("M Jansen", 5.5, 7.5, "ar", "pace"), # D
-            Player("H Brar", 2.6, 7.6, "bowl", "spin"), # C
-            Player("S Arshdeep", 1.0, 9.0, "bowl", "pace"), # A
-            Player("Y Chahal", 1.0, 8.7, "bowl", "spin"), # B
+            Player("P Arya", 8.2, 0.9, "bat", "spin"),
+            Player("P Singh", 8.3, 1.0, "bat", "spin"),
+            Player("C Connolly", 8.0, 4.0, "bat", "spin"), # overseas
+            Player("S Iyer", 9.3, 1.0, "bat", "spin"),
+            Player("H Pandya", 8.0, 7.2, "ar", "pace"), # E
+            Player("M Stoinis", 7.3, 5.3, "ar", "pace"), # F, overseas
+            Player("S Singh", 7.7, 3.5, "bat", "spin"),
+            Player("A Omarzai", 6.5, 7.3, "ar", "pace"), # D, overseas
+            Player("H Brar", 3.0, 7.4, "bowl", "spin"), # C
+            Player("T Boult", 2.0, 8.2, "bowl", "pace"), # B, overseas
+            Player("Y Chahal", 1.0, 8.5, "bowl", "spin"), # A
+            # Player("B Dwarshuis", 3.5, 7.3, "bowl", "pace"), # overseas
+            # Player("X Bartlett", 2.5, 7.2, "bowl", "pace"), # overseas
+            # Player("V Vyshak", 1.0, 7.1, "bowl", "pace"),
+            # Player("A Deep", 1.5, 7.0, "bowl", "pace"),
         ],
-
         "LSG": [
-            Player("M Marsh", 8.2, 6.4, "ar", "pace"), # F
-            Player("A Markram", 8.2, 4.0, "bat", "spin"),
-            Player("N Pooran", 8.7, 1.0, "bat", "spin"),
-            Player("R Pant", 7.9, 1.0, "bat", "spin"),
-            Player("A Badoni", 7.5, 2.0, "bat", "spin"),
-            Player("A Samad", 7.1, 2.0, "bat", "spin"),
-            Player("W Hasaranga", 5.2, 7.5, "ar", "spin"), # E
-            Player("R Digvesh", 2.0, 7.9, "bowl", "spin"), # B
-            Player("Y Mayank", 1.0, 7.6, "bowl", "pace"), # D
-            Player("K Avesh", 1.0, 7.7, "bowl", "pace"), # C
-            Player("M Shami", 1.0, 7.9, "bowl", "pace"), # A
+            Player("S Joon", 7.4, 0.5, "bat", "spin"),
+            Player("A Markram", 8.0, 3.5, "bat", "spin"), # overseas
+            Player("N Pooran", 8.4, 0.5, "bat", "spin"), # overseas
+            Player("J Inglis", 8.3, 0.5, "bat", "spin"), # overseas
+            Player("A Badoni", 7.4, 2.0, "bat", "spin"),
+            Player("U Saharan", 7.1, 1.0, "bat", "spin"),
+            Player("S Curran", 6.3, 7.3, "ar", "pace"), # E, overseas
+            Player("D Chahar", 2.8, 7.5, "bowl", "pace"), # D
+            Player("K Yadav", 2.5, 8.6, "bowl", "spin"), # A
+            Player("P Yadav", 1.0, 7.6, "bowl", "pace"), # C
+            Player("M Khan", 1.5, 7.7, "bowl", "pace"), # B
+            # Player("D Rathi", 2.0, 7.4, "bowl", "spin"),
+            # Player("S Johnson", 1.5, 7.3, "bowl", "pace"), # overseas
+            # Player("M Yadav", 1.0, 7.2, "bowl", "pace"),
+            # Player("D Chameera", 2.0, 7.2, "bowl", "pace"), # overseas
         ],
-
         "KKR": [
-            Player("S Narine", 7.1, 9.2, "ar", "spin"), # A
-            Player("F Allen", 7.5, 1.0, "bat", "spin"),
-            Player("A Rahane", 7.7, 1.0, "bat", "spin"),
-            Player("A Raghuvanshi", 8.2, 1.0, "bat", "spin"),
-            Player("C Green", 7.8, 3.9, "ar", "pace"),
-            Player("S Rinku", 8.2, 1.0, "bat", "spin"),
-            Player("S Ramandeep", 7.6, 4.0, "ar", "pace"),
-            Player("H Rana", 4.1, 8.0, "bowl", "pace"), # D
-            Player("V Arora", 1.0, 7.7, "bowl", "pace"), # E
-            Player("M Pathirana", 1.0, 8.4, "bowl", "pace"), # C
-            Player("V Chakravarthy", 1.0, 9.1, "bowl", "spin"), # B
+            Player("F Allen", 8.5, 0.5, "bat", "spin"), # overseas
+            Player("B Stokes", 7.2, 6.5, "ar", "pace"), # E, overseas
+            Player("A Raghuvanshi", 8.2, 0.5, "bat", "spin"),
+            Player("C Green", 7.9, 5.8, "ar", "pace"), # F, overseas
+            Player("N Wadhera", 7.4, 1.5, "bat", "spin"),
+            Player("S Rinku", 8.2, 0.5, "bat", "spin"),
+            Player("S Ramandeep", 7.0, 3.5, "bat", "pace"),
+            Player("S Narine", 6.5, 9.3, "bowl", "spin"), # A, overseas
+            Player("H Rana", 4.0, 7.8, "bowl", "pace"), # C
+            Player("K Tyagi", 1.0, 7.5, "bowl", "pace"), # D
+            Player("V Chakravarthy", 1.0, 9.0, "bowl", "spin"), # B
+            # Player("V Arora", 1.0, 7.5, "bowl", "pace"),
+            # Player("S Joseph", 2.0, 7.4, "bowl", "pace"), # overseas
+            # Player("R Powell", 7.3, 2.0, "bat", "pace"), # overseas
+            # Player("D Lawrence", 7.1, 3.5, "bat", "spin"), # overseas
         ],
-
         "GT": [
-            Player("S Sudarshan", 9.4, 1.0, "bat", "spin"),
-            Player("S Gill", 9.3, 1.0, "bat", "spin"),
-            Player("J Buttler", 9.1, 1.0, "bat", "spin"),
-            Player("W Sundar", 6.8, 7.3, "ar", "spin"), # E
-            Player("K Shahrukh", 7.1, 3.0, "bat", "spin"),
-            Player("G Phillips", 7.2, 4.0, "bat", "spin"),
-            Player("R Tewatia", 6.4, 6.0, "ar", "spin"), # F
-            Player("K Rashid", 5.1, 9.4, "bowl", "spin"), # A
-            Player("K Rabada", 2.2, 8.7, "bowl", "pace"), # B
-            Player("K Prasidh", 1.0, 8.0, "bowl", "pace"), # D
+            Player("S Gill", 9.3, 0.5, "bat", "spin"),
+            Player("S Sudharsan", 9.3, 0.5, "bat", "spin"),
+            Player("J Buttler", 8.9, 0.5, "bat", "spin"), # overseas
+            Player("W Sundar", 7.3, 6.8, "ar", "spin"), # F
+            Player("S Shedge", 7.1, 2.5, "bat", "pace"),
+            Player("R Tewatia", 6.8, 3.5, "bat", "spin"),
+            Player("J Holder", 5.0, 8.0, "ar", "pace"), # D, overseas
+            Player("R Khan", 4.8, 9.0, "bowl", "spin"), # A, overseas
+            Player("K Rabada", 2.2, 8.8, "bowl", "pace"), # B, overseas
             Player("M Siraj", 1.0, 8.3, "bowl", "pace"), # C
+            Player("P Krishna", 1.0, 8.0, "bowl", "pace"), # E
+            # Player("A Nortje", 1.2, 7.8, "bowl", "pace"), # overseas
+            # Player("S Kishore", 1.5, 7.5, "bowl", "spin"),
+            # Player("H Patel", 2.5, 7.4, "bowl", "pace"),
+            # Player("G Phillips", 7.2, 5.0, "ar", "spin"), # overseas
         ],
-
         "DC": [
-            Player("K Rahul", 9.2, 1.0, "bat", "spin"),
-            Player("B Duckett", 7.2, 1.0, "bat", "spin"),
-            Player("N Rana", 7.5, 1.0, "bat", "spin"),
-            Player("T Stubbs", 8.5, 3.0, "bat", "spin"),
-            Player("S Ashutosh", 7.6, 2.0, "bat", "spin"),
-            Player("D Miller", 8.2, 5.0, "bat", "spin"),
-            Player("P Axar", 5.9, 7.9, "ar", "spin"), # C
-            Player("N Auqib", 3.6, 7.0, "bowl", "pace"), # E
-            Player("M Starc", 3.3, 8.5, "bowl", "pace"), # B
-            Player("Y Kuldeep", 2.8, 8.9, "bowl", "spin"), # A
-            Player("T Natarajan", 1.0, 7.8, "bowl", "pace"), # D
+            Player("K Rahul", 9.3, 0.5, "bat", "spin"),
+            Player("R Pant", 7.8, 0.5, "bat", "spin"),
+            Player("T Stubbs", 8.2, 3.0, "bat", "spin"), # overseas
+            Player("S Rizvi", 7.4, 0.8, "bat", "spin"),
+            Player("D Miller", 8.0, 0.5, "bat", "spin"), # overseas
+            Player("S Ashutosh", 7.7, 0.5, "bat", "spin"),
+            Player("A Patel", 6.2, 8.0, "ar", "spin"), # A
+            Player("V Nigam", 4.5, 7.0, "ar", "spin"), # E
+            Player("J Unadkat", 2.0, 7.3, "bowl", "pace"), # D
+            Player("L Ngidi", 1.0, 7.9, "bowl", "pace"), # B, overseas
+            Player("S Baker", 1.5, 7.9, "bowl", "pace"), # C, overseas
+            # Player("K Jamieson", 3.0, 7.4, "bowl", "pace"), # overseas
+            # Player("A Nabi", 3.5, 7.2, "bowl", "pace"),
+            # Player("M Kumar", 1.0, 7.1, "bowl", "pace"),
+            # Player("P Shaw", 7.1, 0.5, "bat", "spin"),
         ],
         # IPL 2016 Teams
         "MI16": [
@@ -625,16 +656,16 @@ def get_teams():
 # Example: "ABCDABCDABCDABCDABCD" - rotates through top 4 bowlers evenly
 BOWLING_ORDERS = {
     # IPL Teams
-    "MI": "CACBCACDFDEBDFDEABAB",
-    "CSK": "BDCBDCAEAFDAEAEDBCBC",
-    "SRH": "ABACACDEDEBDFDECBCBA",
-    "RCB": "BABACEDECDCDCEDEBABA",
-    "RR": "DBADBACECECDCDEBEABA",
-    "PBKS": "DADAEDBCBCEBCFBCEADA",
-    "LSG": "DCADCFABEBECDBEBADAC",
-    "KKR": "DECDEABABABDABECDCEC",
-    "GT": "CBDCBDAEAECAEAEDBCBD",
-    "DC": "EBEBECDEACACACADBDBD",
+    "MI": "BABEBDFDEFDECDCABACA",
+    "CSK": "CECBEDABAFBADBFDCADC",
+    "SRH": "CACBFDEDEFDEBDCABABA",
+    "RCB": "ABADABCECDCECEDBEBDA",
+    "RR": "ACABCBDEDEFDEFDEBACA",
+    "PBKS": "BDBEDCACAFCAFCEABEBE",
+    "LSG": "DBDEDBACAEACEACBEBCD",
+    "KKR": "CDCAEDBABFBAEFCDBCDA",
+    "GT": "CBCDCDAEAFEADFABEBEB",
+    "DC": "CBCDBAEAEDAEAEDCBDCB",
     # IPL 2016 Teams
     "MI16": "ABABCDECDECDECDEABAB",
     "RCB16": "ABABCDECDECDECDEABAB",
