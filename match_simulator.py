@@ -1,6 +1,6 @@
 import random
 import time
-from teams import get_teams, get_bowling_order, get_bowler_ranking, get_player
+from teams import get_teams, get_bowling_order, get_bowler_ranking, get_player, bowling_order_problems
 import database
 from config_manager import get_profile, list_profiles, get_default_profile, update_advanced_profile, reset_advanced_profile, get_bowler_fatigue_settings, get_pitch_settings
 from probability import calculate_effective_bowling, calculate_ball_probabilities, determine_ball_outcome, pitch_bowling_bonus
@@ -295,38 +295,32 @@ def generate_dismissal(bowler, bowling_team, striker_name):
         return f"c&b {bowler.name}"
 
 
+DEFAULT_BOWLING_PATTERN = "ABABCDECDECDECDEABAB"  # A = best bowler by rating, B = next, ...
+
+
 def generate_bowling_order(bowling_team, custom_order=None):
     """
     Generate the bowling order for 20 overs.
-    
+
     Args:
         bowling_team: List of Player objects
-        custom_order: Optional 20-char string (A=best bowler, B=2nd best, etc.)
-                     If None, uses default pattern "ABABCDECDECDECDEABAB"
-    
+        custom_order: Optional {bowler name: [overs 1-20]} from teams.BOWLING_ORDERS.
+                      If None or invalid for this XI (see teams.bowling_order_problems),
+                      the default pattern over the top five bowlers is used.
+
     Returns:
         List of 20 Player objects representing bowler for each over
     """
-    # Get bowler ranking: A=best, B=2nd best, etc.
-    # Sorted by bowling skill DESC, then alphabetically by name for ties
+    if custom_order and not bowling_order_problems(bowling_team, custom_order):
+        by_name = {p.name: p for p in bowling_team}
+        order = [None] * 20
+        for name, overs in custom_order.items():
+            for over in overs:
+                order[over - 1] = by_name[name]
+        return order
+
     ranking = get_bowler_ranking(bowling_team)
-    
-    # Use custom order or default pattern
-    if custom_order and len(custom_order) == 20:
-        order_pattern = custom_order.upper()
-    else:
-        order_pattern = "ABABCDECDECDECDEABAB"  # Default: uses top 5 bowlers
-    
-    # Map pattern letters to players
-    order = []
-    for letter in order_pattern:
-        if letter in ranking:
-            order.append(ranking[letter])
-        else:
-            # Fallback to best bowler if letter not found
-            order.append(ranking['A'])
-    
-    return order  # 20 overs
+    return [ranking.get(letter, ranking['A']) for letter in DEFAULT_BOWLING_PATTERN]
 
 
 def simulate_innings(batting_team, bowling_team, ball_by_ball=False, target=None, total_overs=20, team_name=None, bowling_team_name=None, ball_timer=None, innings_timer=None, pitch=None, captain=None):

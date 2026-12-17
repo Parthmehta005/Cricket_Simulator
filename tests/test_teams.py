@@ -1,10 +1,8 @@
-from collections import Counter
-
 import pytest
 
 from match_simulator import generate_bowling_order
 from models import ROLES, STYLES, Player
-from teams import BOWLING_ORDERS, get_bowler_ranking, get_player, get_teams
+from teams import BOWLING_ORDERS, bowling_order_problems, get_bowler_ranking, get_player, get_teams
 
 TEAMS = get_teams()
 
@@ -39,12 +37,29 @@ def test_pure_batters_do_not_bowl(team_name):
 @pytest.mark.parametrize("team_name, order", BOWLING_ORDERS.items())
 def test_bowling_order_is_legal(team_name, order):
     assert team_name in TEAMS, f"bowling order for unknown team {team_name}"
-    assert len(order) == 20
-    assert set(order) <= set("ABCDEFGHIJK")
-    over_limit = {k: v for k, v in Counter(order).items() if v > 4}
-    assert not over_limit, f"bowlers over 4 overs: {over_limit}"
-    back_to_back = [i + 1 for i, (a, b) in enumerate(zip(order, order[1:])) if a == b]
-    assert not back_to_back, f"same bowler in consecutive overs at over(s) {back_to_back}"
+    assert bowling_order_problems(TEAMS[team_name], order) == []
+
+
+@pytest.mark.parametrize("order, expected", [
+    ({"Bob": [1, 3, 5, 7, 9]}, "5 overs"),
+    ({"Bob": [1, 2]}, "consecutive overs at 1-2"),
+    ({"Bob": [1], "Amy": [1]}, "over 1 is given to both"),
+    ({"Nobody": [1]}, "Nobody is not in the squad"),
+    ({"Cat": [1]}, "Cat is labelled 'bat'"),
+    ({"Bob": [21]}, "outside 1-20"),
+    ({"Bob": [1]}, "no bowler for over(s) [2, 3"),
+])
+def test_bowling_order_problems_are_reported(order, expected):
+    team = [Player("Bob", 5, 9, "bowl", "pace"), Player("Amy", 5, 8, "bowl", "spin"),
+            Player("Cat", 9, 1, "bat", "spin")]
+    problems = bowling_order_problems(team, order)
+    assert any(expected in p for p in problems), problems
+
+
+def test_invalid_order_falls_back_to_default():
+    team = TEAMS["MI"]
+    default = generate_bowling_order(team)
+    assert generate_bowling_order(team, {"Nobody": list(range(1, 21))}) == default
 
 
 def test_bowler_ranking_sorts_by_skill_then_name():
@@ -53,7 +68,7 @@ def test_bowler_ranking_sorts_by_skill_then_name():
     assert [ranking[k].name for k in "ABCD"] == ["Bob", "Amy", "Zed", "Cat"]
 
 
-@pytest.mark.parametrize("custom", [None, "CDCDEABEABEABEABDCDC"])
+@pytest.mark.parametrize("custom", [None, BOWLING_ORDERS["MI"]])
 def test_generate_bowling_order_returns_20_overs(custom):
     team = TEAMS["MI"]
     order = generate_bowling_order(team, custom)

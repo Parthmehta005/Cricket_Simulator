@@ -6,9 +6,15 @@ import pytest
 import match_simulator as m
 from captain import LiveCaptain
 from fixtures import TOURNAMENT_FORMATS
-from teams import get_teams
+from frozen_squads import get_teams, use_frozen_squads
 
 BAT, BOWL = "MI", "CSK"
+
+
+@pytest.fixture(autouse=True)
+def frozen_mi_csk(monkeypatch):
+    """These tests name specific MI/CSK players, so they use squads frozen in frozen_squads.py."""
+    use_frozen_squads(monkeypatch)
 
 
 def scripted(answers):

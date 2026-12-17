@@ -8,7 +8,7 @@ import sys
 from match_simulator import choose_profile, choose_profile_default, simulate_match, configure_ball_by_ball_timers
 from league_simulator import simulate_league, select_teams
 from database import print_caps_and_table, clear_database, get_points_table_sorted
-from teams import get_teams
+from teams import get_teams, check_bowling_orders
 from venues import get_home_venue, get_pitch
 from captain import LiveCaptain
 
@@ -414,6 +414,10 @@ def main():
     """Main application loop."""
     print_banner()
     print("Welcome to CricSim!")
+    for code, problems in check_bowling_orders().items():
+        print(f"⚠ Bowling order for {code} is invalid, the default order will be used:")
+        for problem in problems:
+            print(f"   - {problem}")
     print("Load default difficulty (Balanced)...")
     choose_profile_default()
     
